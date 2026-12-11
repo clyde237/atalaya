@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-atalaya-violet-deep: #2E158B;
+  --color-atalaya-violet-mid: #5C23FC;
+  --color-atalaya-violet-bright: #7233F3;
+  --color-atalaya-turquoise: #008DAB;
+  --color-atalaya-turquoise-light: #20B2CF;
+  --color-atalaya-gray: #808080;
+  --color-atalaya-black: #000000;
+  --color-atalaya-anthracite: #101014;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #000000;
+    color: #ffffff;
+    scroll-behavior: auto;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #000000;
+    color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid #008DAB;
+    outline-offset: 3px;
+  }
+}
+
+.atalaya-violet-gradient {
+  background-image: linear-gradient(135deg, #2E158B 0%, #5C23FC 52%, #7233F3 100%);
+}
+
+.atalaya-violet-gradient-vertical {
+  background-image: linear-gradient(180deg, #2E158B 0%, #5C23FC 52%, #7233F3 100%);
+}
+
+.atalaya-glass-panel {
+  background-color: rgba(16, 16, 20, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.atalaya-glass-subtle {
+  background-color: rgba(16, 16, 20, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+@keyframes gallery-fade {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

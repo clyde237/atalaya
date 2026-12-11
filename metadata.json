@@ -1,0 +1,6 @@
+{
+  "name": "Atalaya Pictures Live — Visite 3D Interactive",
+  "description": "Visite 3D interactive pilotée par le scroll du studio audiovisuel Atalaya Pictures Live : 9 espaces immersifs de l'extérieur au showroom avec contact et demande de devis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
