@@ -177,6 +177,7 @@ export const STUDIO_PHOTOS = [
 ];
 
 export const CONTACTS = {
+  quoteWhatsapp: 'https://wa.me/237673712492',
   phones: [
     { display: '+237 697 39 21 65', href: 'tel:+237697392165', whatsapp: 'https://wa.me/237697392165' },
     { display: '+237 673 71 24 92', href: 'tel:+237673712492', whatsapp: 'https://wa.me/237673712492' },

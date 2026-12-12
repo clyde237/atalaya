@@ -117,7 +117,7 @@ export function QuoteForm({ initialFormula = '', onSubmitted }: QuoteFormProps) 
     ]
       .filter(Boolean)
       .join('\n');
-    return `${CONTACTS.phones[0].whatsapp}?text=${encodeURIComponent(text)}`;
+    return `${CONTACTS.quoteWhatsapp}?text=${encodeURIComponent(text)}`;
   };
 
   if (submitted) {
