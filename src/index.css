@@ -1,77 +1,230 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Outfit", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Sora", "Plus Jakarta Sans", system-ui, sans-serif;
 
-  --color-atalaya-violet-deep: #2E158B;
-  --color-atalaya-violet-mid: #5C23FC;
-  --color-atalaya-violet-bright: #7233F3;
-  --color-atalaya-turquoise: #008DAB;
-  --color-atalaya-turquoise-light: #20B2CF;
-  --color-atalaya-gray: #808080;
-  --color-atalaya-black: #000000;
-  --color-atalaya-anthracite: #101014;
+  --color-atalaya-violet: #6427E8;
+  --color-atalaya-violet-deep: #321078;
+  --color-atalaya-ink: #17171A;
+  --color-atalaya-muted: #77777F;
+  --color-atalaya-paper: #FFFFFF;
+  --color-atalaya-surface: #F7F7FA;
+  --color-atalaya-border: #E5E5EC;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #000000;
-    color: #ffffff;
-    scroll-behavior: auto;
+    background-color: #FFFFFF;
+    color: #17171A;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 
   body {
     overflow-x: hidden;
-    background-color: #000000;
-    color: #ffffff;
+    background-color: #FFFFFF;
+    color: #17171A;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
-  :focus-visible {
-    outline: 2px solid #008DAB;
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  :where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid #6427E8;
     outline-offset: 3px;
   }
 }
 
-.atalaya-violet-gradient {
-  background-image: linear-gradient(135deg, #2E158B 0%, #5C23FC 52%, #7233F3 100%);
+/* Skip link utility */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: #17171A;
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 0.25rem;
+  text-decoration: none;
 }
 
-.atalaya-violet-gradient-vertical {
-  background-image: linear-gradient(180deg, #2E158B 0%, #5C23FC 52%, #7233F3 100%);
+.skip-link:focus {
+  top: 1rem;
 }
 
-.atalaya-glass-panel {
-  background-color: rgba(16, 16, 20, 0.86);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+/* Native modal dialog rules (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
 }
 
-.atalaya-glass-subtle {
-  background-color: rgba(16, 16, 20, 0.78);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+dialog::backdrop {
+  background-color: rgba(23, 23, 26, 0.72);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
 }
 
-@keyframes gallery-fade {
-  from {
-    opacity: 0;
-    transform: scale(0.985);
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: dialog-enter 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
-  to {
-    opacity: 1;
-    transform: scale(1);
+
+  @keyframes dialog-enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+/* Initial load animations for Hero */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hero-fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
+
+  @keyframes hero-bg-settle {
+    from {
+      opacity: 0.65;
+      transform: scale(1.06);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .hero-bg-animate {
+    animation: hero-bg-settle 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .hero-load-1 {
+    animation: hero-fade-up 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+  }
+
+  .hero-load-2 {
+    animation: hero-fade-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+  }
+
+  .hero-load-3 {
+    animation: hero-fade-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.34s both;
+  }
+
+  .hero-load-4 {
+    animation: hero-fade-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.46s both;
+  }
+}
+
+/* Scroll-driven reveal animations (CSS native + IntersectionObserver fallback) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes editorial-reveal {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes image-soft-reveal {
+      from {
+        opacity: 0.7;
+        transform: scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .reveal-on-scroll {
+      animation: editorial-reveal auto cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
+
+    .reveal-image-on-scroll {
+      animation: image-soft-reveal auto cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+
+  @supports not ((animation-timeline: view()) and (animation-range: entry)) {
+    .reveal-on-scroll,
+    .reveal-image-on-scroll {
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-on-scroll.is-visible,
+    .reveal-image-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Shrinking/condensing header on scroll */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    @keyframes header-condense {
+      from {
+        background-color: rgba(255, 255, 255, 0.88);
+        border-bottom-color: transparent;
+      }
+      to {
+        background-color: rgba(255, 255, 255, 0.97);
+        border-bottom-color: #E5E5EC;
+      }
+    }
+
+    .site-header {
+      animation: header-condense auto linear both;
+      animation-timeline: scroll(block root);
+      animation-range: 0px 80px;
+    }
+  }
+}
+
+/* Accessible form validation cue */
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border-color: #C81E1E;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
