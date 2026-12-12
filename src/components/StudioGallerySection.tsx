@@ -72,9 +72,9 @@ export function StudioGallerySection() {
   };
 
   return (
-    <section id="studio" className="py-24 lg:py-32 bg-[#F7F7FA] border-b border-[#E5E5EC]">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="reveal-on-scroll flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
+    <section id="studio" className="py-16 sm:py-24 lg:py-32 bg-[#F7F7FA] border-b border-[#E5E5EC]">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <div className="reveal-on-scroll flex flex-col sm:flex-row sm:items-end justify-between gap-4 sm:gap-6 mb-10 sm:mb-14">
           <div>
             <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#6427E8] mb-3">
               {t('studio.eyebrow')}
@@ -107,11 +107,11 @@ export function StudioGallerySection() {
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
               </button>
-              <figcaption className="mt-3 flex items-baseline justify-between gap-3">
+              <figcaption className="mt-3 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-0.5 sm:gap-3">
                 <span className="font-display text-sm font-semibold text-[#17171A]">
                   {photo.title}
                 </span>
-                <span className="text-xs text-[#77777F] truncate">
+                <span className="text-xs text-[#77777F] sm:truncate">
                   {photo.caption}
                 </span>
               </figcaption>

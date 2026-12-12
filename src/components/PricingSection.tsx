@@ -39,9 +39,9 @@ export function PricingSection({ onOpenQuote }: PricingSectionProps) {
   };
 
   return (
-    <section id="pricing" className="py-24 lg:py-32 bg-white border-b border-[#E5E5EC]">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="reveal-on-scroll grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12">
+    <section id="pricing" className="py-16 sm:py-24 lg:py-32 bg-white border-b border-[#E5E5EC]">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <div className="reveal-on-scroll grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 pb-8 sm:pb-12">
           <div className="lg:col-span-6">
             <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#6427E8] mb-3">
               {t('pricing.eyebrow')}
@@ -76,7 +76,7 @@ export function PricingSection({ onOpenQuote }: PricingSectionProps) {
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => setActiveCategory(categoryId)}
                 onKeyDown={(e) => handleTabKeyDown(e, index)}
-                className={`rounded-full px-5 py-2.5 text-sm font-semibold transition-colors cursor-pointer min-h-11 ${
+                className={`rounded-full px-4 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer min-h-11 ${
                   isSelected
                     ? 'bg-[#17171A] text-white'
                     : 'bg-[#F7F7FA] text-[#17171A] hover:bg-[#E5E5EC]'
@@ -97,7 +97,7 @@ export function PricingSection({ onOpenQuote }: PricingSectionProps) {
             {filteredTiers.map((tier, idx) => (
               <article
                 key={tier.id}
-                className={`reveal-on-scroll reveal-delay-${(idx % 3) + 1} flex flex-col justify-between rounded-xl border p-8 transition-colors ${
+                className={`reveal-on-scroll reveal-delay-${(idx % 3) + 1} flex flex-col justify-between rounded-xl border p-6 sm:p-8 transition-colors ${
                   tier.featured
                     ? 'border-[#6427E8] bg-[#FAFAFF]'
                     : 'border-[#E5E5EC] bg-white hover:border-[#17171A]/30'

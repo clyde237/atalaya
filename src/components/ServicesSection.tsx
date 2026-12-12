@@ -6,9 +6,9 @@ export function ServicesSection() {
   const items = t('services.items', { returnObjects: true }) as AssociatedService[];
 
   return (
-    <section id="services" className="py-24 lg:py-32 bg-[#F7F7FA] border-b border-[#E5E5EC]">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="reveal-on-scroll max-w-2xl mb-14">
+    <section id="services" className="py-16 sm:py-24 lg:py-32 bg-[#F7F7FA] border-b border-[#E5E5EC]">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <div className="reveal-on-scroll max-w-2xl mb-10 sm:mb-14">
           <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#6427E8] mb-3">
             {t('services.eyebrow')}
           </p>
@@ -24,7 +24,7 @@ export function ServicesSection() {
           {items.map((service, idx) => (
             <article
               key={service.number}
-              className={`reveal-on-scroll reveal-delay-${(idx % 3) + 1} bg-white p-8 lg:p-10 flex flex-col justify-between transition-colors hover:bg-[#FAFAFC]`}
+              className={`reveal-on-scroll reveal-delay-${(idx % 3) + 1} bg-white p-6 sm:p-8 lg:p-10 flex flex-col justify-between transition-colors hover:bg-[#FAFAFC]`}
             >
               <div>
                 <span className="font-display text-xs font-semibold tracking-[0.18em] text-[#6427E8] tabular-nums">

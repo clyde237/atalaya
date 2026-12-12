@@ -69,7 +69,7 @@ export function QuoteDialog({ open, presetFormula, onClose }: QuoteDialogProps) 
       ref={dialogRef}
       aria-labelledby="quote-dialog-title"
       {...({ closedby: 'any' } as Record<string, string>)}
-      className="w-[min(94vw,680px)] rounded-2xl bg-white p-6 sm:p-8 text-[#17171A] shadow-2xl border border-[#E5E5EC]"
+      className="w-[calc(100vw-1.5rem)] max-w-[680px] max-h-[90dvh] overflow-y-auto rounded-2xl bg-white p-5 sm:p-8 text-[#17171A] shadow-2xl border border-[#E5E5EC]"
     >
       <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#E5E5EC]">
         <div>

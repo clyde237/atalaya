@@ -7,9 +7,9 @@ export function ContactSection() {
   const { t } = useTranslation();
 
   return (
-    <section id="contact" className="py-24 lg:py-32 bg-white">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="reveal-on-scroll grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+    <section id="contact" className="py-16 sm:py-24 lg:py-32 bg-white">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <div className="reveal-on-scroll grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
           <div className="lg:col-span-5">
             <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#6427E8] mb-3">
               {t('contact.eyebrow')}

@@ -22,9 +22,9 @@ export function PolesSection({ onOpenQuote }: PolesSectionProps) {
   const translatedItems = t('poles.items', { returnObjects: true }) as TranslatedPole[];
 
   return (
-    <section id="poles" className="py-24 lg:py-32 bg-white border-b border-[#E5E5EC]">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="reveal-on-scroll grid grid-cols-1 lg:grid-cols-12 gap-8 pb-16 border-b border-[#E5E5EC]">
+    <section id="poles" className="py-16 sm:py-24 lg:py-32 bg-white border-b border-[#E5E5EC]">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        <div className="reveal-on-scroll grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 pb-10 sm:pb-16 border-b border-[#E5E5EC]">
           <div className="lg:col-span-5">
             <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#6427E8] mb-3">
               {t('poles.eyebrow')}
@@ -47,7 +47,7 @@ export function PolesSection({ onOpenQuote }: PolesSectionProps) {
             return (
               <article
                 key={pole.id}
-                className="reveal-on-scroll py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center"
+                className="reveal-on-scroll py-12 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center"
               >
                 <div className={`lg:col-span-6 ${isEven ? 'lg:order-2' : ''}`}>
                   <div className="reveal-image-on-scroll overflow-hidden rounded-lg bg-[#F7F7FA] aspect-[16/10] border border-[#E5E5EC]">
