@@ -1,0 +1,471 @@
+export const fr = {
+  meta: {
+    title: 'Atalaya Pictures — Production Audiovisuelle & Diffusion en Direct',
+  },
+  nav: {
+    skip: 'Aller au contenu principal',
+    ariaPrimary: 'Navigation principale',
+    ariaMobile: 'Navigation mobile',
+    homeAria: 'Atalaya Pictures — Accueil',
+    openMenuAria: 'Ouvrir le menu de navigation',
+    closeMenuAria: 'Fermer le menu de navigation',
+    mobileMenuTitle: 'Menu de navigation Atalaya Pictures',
+    pillars: 'Pôles',
+    services: 'Services',
+    vision: 'Vision',
+    pricing: 'Tarifs',
+    studio: 'Studio',
+    contact: 'Contact',
+    requestQuote: 'Demander un devis',
+    languageAria: 'Changer de langue',
+  },
+  hero: {
+    eyebrow: 'Production audiovisuelle & diffusion en direct',
+    slogan: 'Enhance your image',
+    subtitle: 'Captation vidéo en direct, documentaires et films pour donner force à vos messages.',
+    ctaQuote: 'Demander un devis',
+    ctaPillars: 'Découvrir nos pôles',
+  },
+  poles: {
+    eyebrow: 'Architecture des services',
+    title: 'Nos trois pôles principaux',
+    identitySummary:
+      "Atalaya Pictures est une structure de production audiovisuelle et de communication visuelle dont le cœur d'activité est la captation vidéo en direct. Elle développe trois pôles majeurs — le live, le documentaire et le film — soutenus par un ensemble de services créatifs et techniques.",
+    servicesLabel: 'Prestations proposées',
+    deliverablesLabel: 'Livrables possibles',
+    planProject: 'Planifier un projet {{name}}',
+    items: [
+      {
+        id: 'live',
+        number: '01',
+        title: 'LIVE — Captation et diffusion en direct',
+        shortName: 'LIVE',
+        subtitle: 'Cœur de métier',
+        services:
+          'Captation multicaméra, réalisation live, diffusion sur Facebook et YouTube, gestion des sources audio/vidéo, habillage graphique et projection.',
+        deliverables: 'Diffusion en direct, enregistrement du programme, extraits selon le devis.',
+        imageAlt: 'Régie technique Atalaya Pictures équipée pour la captation et diffusion en direct',
+      },
+      {
+        id: 'documentaires',
+        number: '02',
+        title: 'Documentaires',
+        shortName: 'Documentaires',
+        subtitle: 'Récits & immersion',
+        services:
+          "Recherche et préparation éditoriale, interviews, tournage, prises de vues d'illustration, montage, habillage et mixage.",
+        deliverables: 'Documentaire court ou long, version web, bande-annonce ou capsules.',
+        imageAlt: 'Poste de montage vidéo et étalonnage pour documentaires chez Atalaya Pictures',
+      },
+      {
+        id: 'films',
+        number: '03',
+        title: 'Films',
+        shortName: 'Films',
+        subtitle: 'Image de marque & institutionnel',
+        services:
+          'Films institutionnels, films de présentation, films événementiels, vidéos promotionnelles et films de marque.',
+        deliverables:
+          'Film finalisé, versions courtes pour réseaux sociaux, exports adaptés aux plateformes.',
+        imageAlt: 'Plateau de tournage et prise de vue cinéma du studio Atalaya Pictures',
+      },
+    ],
+  },
+  services: {
+    eyebrow: 'Savoir-faire complémentaires',
+    title: 'Services associés',
+    subtitle:
+      'Un ensemble de services créatifs et techniques pour accompagner chaque production de la conception à la diffusion.',
+    items: [
+      {
+        number: '01',
+        title: 'Photographie',
+        description: 'Couverture événementielle, portraits, photos institutionnelles et produits.',
+      },
+      {
+        number: '02',
+        title: 'Graphisme & communication',
+        description:
+          'Identité visuelle, affiches, flyers, visuels numériques et supports de communication.',
+      },
+      {
+        number: '03',
+        title: 'Projection',
+        description: 'Préparation des contenus, régie de projection et affichage sur écran.',
+      },
+      {
+        number: '04',
+        title: 'Création de contenus',
+        description:
+          'Capsules vidéo, formats courts, interviews, teasers et contenus pour réseaux sociaux.',
+      },
+      {
+        number: '05',
+        title: 'Journalisme',
+        description: 'Interviews, reportages, rédaction et couverture éditoriale.',
+      },
+      {
+        number: '06',
+        title: 'Développement web',
+        description: 'Sites vitrines, pages de présentation et solutions web adaptées au besoin.',
+      },
+    ],
+  },
+  vision: {
+    eyebrow: 'Identité & Positionnement',
+    slogan: 'Enhance your image',
+    positioning:
+      'Une agence audiovisuelle et digitale qui transforme les événements, les histoires et les idées en expériences visuelles professionnelles, vivantes et mémorables.',
+    visionTitle: 'Notre Vision',
+    visionText:
+      'Devenir une référence de la production audiovisuelle et de la diffusion en direct dans le monde, reconnue pour sa capacité à rapprocher les publics, valoriser les histoires et donner une portée durable aux messages.',
+    missionTitle: 'Notre Mission',
+    missionText:
+      'Accompagner les entreprises, institutions, associations, communautés et porteurs de projets dans la conception, la production et la diffusion de contenus audiovisuels de qualité, en combinant maîtrise technique, créativité et compréhension de leurs objectifs.',
+    valuesTitle: 'Nos Valeurs',
+    values: [
+      {
+        title: 'Exigence professionnelle',
+        description: 'Préparer chaque production avec méthode et rechercher une qualité constante.',
+      },
+      {
+        title: 'Créativité',
+        description: 'Proposer des traitements visuels pertinents, distinctifs et adaptés au message.',
+      },
+      {
+        title: 'Fiabilité',
+        description: 'Respecter les engagements, les délais et les responsabilités convenues.',
+      },
+      {
+        title: 'Collaboration',
+        description: 'Travailler en proximité avec les clients et les équipes de terrain.',
+      },
+      {
+        title: 'Impact',
+        description:
+          'Concevoir des contenus qui servent un objectif et créent une connexion avec leur public.',
+      },
+      {
+        title: 'Intégrité',
+        description: 'Communiquer clairement sur les moyens, les limites, les droits et les coûts.',
+      },
+    ],
+  },
+  pricing: {
+    eyebrow: 'Grille tarifaire indicative',
+    title: 'Des formules claires et adaptables',
+    disclaimer:
+      'Les montants indiqués sont des tarifs de lancement proposés en FCFA, à ajuster après validation des moyens techniques, de la durée, du lieu, de l’équipe et du niveau de finition. Ils servent de base de discussion et ne constituent pas un devis contractuel.',
+    tablistAria: 'Catégories tarifaires',
+    recommended: 'Recommandé',
+    cta: 'Demander un devis',
+    categories: {
+      live: 'Captation & diffusion LIVE',
+      films: 'Documentaires & films',
+      services: 'Services associés',
+    },
+    tiers: [
+      {
+        id: 'live-essentiel',
+        category: 'live',
+        name: 'LIVE Essentiel',
+        price: 'À partir de 150 000 FCFA',
+        features: [
+          '1 à 2 caméras',
+          'Réalisation simple',
+          'Captation audio / vidéo',
+          'Diffusion sur une plateforme',
+          'Équipe technique réduite',
+        ],
+      },
+      {
+        id: 'live-standard',
+        category: 'live',
+        name: 'LIVE Standard',
+        price: 'À partir de 300 000 FCFA',
+        features: [
+          '2 à 3 caméras',
+          'Réalisation multicaméra',
+          'Diffusion Facebook ou YouTube',
+          'Habillage simple',
+          'Enregistrement du programme',
+        ],
+        featured: true,
+      },
+      {
+        id: 'live-premium',
+        category: 'live',
+        name: 'LIVE Premium',
+        price: 'À partir de 500 000 FCFA',
+        features: [
+          '4 caméras ou plus selon le dispositif',
+          'Réalisation renforcée',
+          'Habillage personnalisé',
+          'Diffusion sur deux plateformes',
+          'Coordination technique dédiée',
+        ],
+      },
+      {
+        id: 'doc-court',
+        category: 'films',
+        name: 'Documentaire court',
+        price: 'À partir de 150 000 FCFA',
+        features: [
+          'Préparation éditoriale',
+          'Interviews & tournage léger',
+          'Montage finalisé',
+          'Format d’environ 3 à 8 minutes',
+        ],
+      },
+      {
+        id: 'doc-standard',
+        category: 'films',
+        name: 'Documentaire standard',
+        price: 'À partir de 300 000 FCFA',
+        features: [
+          'Préproduction complète',
+          'Plusieurs séquences de tournage',
+          'Interviews, montage & habillage',
+          'Format d’environ 8 à 20 minutes',
+        ],
+        featured: true,
+      },
+      {
+        id: 'film-institutionnel',
+        category: 'films',
+        name: 'Film institutionnel / présentation',
+        price: 'À partir de 150 000 FCFA',
+        features: [
+          'Conception & écriture',
+          'Tournage sur site',
+          'Montage & finitions',
+          'Format d’environ 2 à 5 minutes',
+        ],
+      },
+      {
+        id: 'film-evenementiel',
+        category: 'films',
+        name: 'Film événementiel',
+        price: 'À partir de 80 000 FCFA',
+        features: [
+          'Captation des temps forts',
+          'Montage récapitulatif dynamique',
+          'Format d’environ 2 à 5 minutes',
+        ],
+      },
+      {
+        id: 'film-promotionnel',
+        category: 'films',
+        name: 'Film promotionnel',
+        price: 'À partir de 300 000 FCFA',
+        features: [
+          'Concept créatif',
+          'Tournage & montage',
+          'Déclinaisons courtes selon le scénario',
+        ],
+      },
+      {
+        id: 'photo-event',
+        category: 'services',
+        name: 'Photographie événementielle',
+        price: 'À partir de 50 000 FCFA',
+        features: [
+          'Couverture simple',
+          'Livraison d’une sélection retouchée',
+        ],
+      },
+      {
+        id: 'conception-graphique',
+        category: 'services',
+        name: 'Conception graphique',
+        price: 'À partir de 20 000 FCFA',
+        features: [
+          'Affiche ou flyer simple',
+          'Un format livré',
+          'Deux séries de retouches',
+        ],
+      },
+      {
+        id: 'pack-com-visuelle',
+        category: 'services',
+        name: 'Pack communication visuelle',
+        price: 'À partir de 50 000 FCFA',
+        features: [
+          'Affiche principale',
+          'Déclinaisons numériques convenues',
+        ],
+      },
+      {
+        id: 'creation-contenu',
+        category: 'services',
+        name: 'Création de contenu vidéo',
+        price: 'À partir de 40 000 FCFA',
+        features: [
+          'Une capsule courte montée',
+          'Adaptée aux réseaux sociaux',
+        ],
+      },
+      {
+        id: 'reportage-journalisme',
+        category: 'services',
+        name: 'Reportage / interview journalistique',
+        price: 'À partir de 75 000 FCFA',
+        features: [
+          'Préparation éditoriale',
+          'Interview & montage court selon le besoin',
+        ],
+      },
+      {
+        id: 'projection',
+        category: 'services',
+        name: 'Projection',
+        price: 'Sur devis',
+        features: [
+          'Régie de projection',
+          'Matériel et transport à préciser',
+        ],
+      },
+      {
+        id: 'dev-web',
+        category: 'services',
+        name: 'Développement web',
+        price: 'À partir de 250 000 FCFA',
+        features: [
+          'Site vitrine ou page web',
+          'Application selon cahier des charges',
+        ],
+      },
+    ],
+    optionsTitle: 'Options et frais complémentaires',
+    options: [
+      'Caméra ou matériel supplémentaire : chiffrage selon le matériel mobilisé.',
+      'Déplacement hors zone habituelle, hébergement et restauration : facturés selon les frais réels validés.',
+      'Connexion internet dédiée ou solution de secours pour le live : en supplément selon le site et le débit requis.',
+      'Montage express, livraison urgente, sous-titrage, traduction, voix off et versions supplémentaires : sur devis.',
+      "Une demande dépassant le périmètre défini dans le devis initial fera l'objet d'un avenant.",
+    ],
+    termsTitle: 'Conditions commerciales recommandées',
+    terms: [
+      "Un acompte de 50 % à la confirmation de la commande ; le solde selon l'échéancier indiqué au devis.",
+      'Le client fournit à temps les logos, textes, accès aux plateformes, autorisations et éléments nécessaires.',
+      'Le nombre de retours inclus et les délais de livraison sont précisés dans chaque devis.',
+      "Les fichiers sources, rushes et projets de montage ne sont pas inclus par défaut ; ils peuvent faire l'objet d'une option.",
+      "Les droits d'utilisation et de diffusion sont définis par écrit selon le projet.",
+    ],
+  },
+  studio: {
+    eyebrow: 'Environnement de production',
+    title: 'Le studio en images',
+    subtitle:
+      'Des espaces pensés pour la captation en direct, la prise de vue et la post-production.',
+    enlargeAria: 'Agrandir : {{title}}',
+    closeAria: 'Fermer la galerie',
+    prevAria: 'Image précédente',
+    nextAria: 'Image suivante',
+    prev: 'Précédente',
+    next: 'Suivante',
+    photos: [
+      {
+        id: 'regie',
+        title: 'Régie Live Multicaméra',
+        caption: 'Pôle LIVE — Réalisation et diffusion en direct',
+        alt: 'Régie live Atalaya Pictures avec écrans de contrôle et console de réalisation',
+      },
+      {
+        id: 'studio-photo',
+        title: 'Plateau & Studio Photo',
+        caption: 'Tournages, portraits et prises de vues contrôlées',
+        alt: 'Plateau studio photo et éclairage professionnel Atalaya Pictures',
+      },
+      {
+        id: 'montage',
+        title: 'Post-Production & Montage',
+        caption: 'Documentaires, films et habillage graphique',
+        alt: 'Station de montage vidéo et mixage audio Atalaya Pictures',
+      },
+      {
+        id: 'exterieur',
+        title: 'Façade Atalaya Pictures',
+        caption: 'Siège & studio de production',
+        alt: 'Vue extérieure des locaux Atalaya Pictures',
+      },
+      {
+        id: 'hall',
+        title: "Hall d'Accueil",
+        caption: 'Réception des clients et partenaires',
+        alt: "Hall d'accueil minimaliste du studio Atalaya Pictures",
+      },
+      {
+        id: 'showroom',
+        title: 'Showroom & Projets',
+        caption: 'Présentation des productions et dispositifs',
+        alt: 'Espace showroom et présentation des réalisations Atalaya Pictures',
+      },
+      {
+        id: 'galerie',
+        title: 'Galerie Visuelle',
+        caption: 'Exposition photo et identités visuelles',
+        alt: 'Galerie des œuvres photographiques et graphiques Atalaya Pictures',
+      },
+      {
+        id: 'projets',
+        title: 'Espace Projets',
+        caption: 'Préproduction et direction éditoriale',
+        alt: 'Salle dédiée à la préparation éditoriale et aux projets audiovisuels',
+      },
+      {
+        id: 'bureau',
+        title: 'Direction & Coordination',
+        caption: 'Gestion de production et accompagnement client',
+        alt: 'Bureau de coordination et direction de production Atalaya Pictures',
+      },
+    ],
+  },
+  contact: {
+    eyebrow: 'Parlons de votre projet',
+    title: 'Coordonnées & demande de devis',
+    subtitle:
+      'Toute prestation est confirmée par un devis détaillé précisant le périmètre, le calendrier, les livrables et les éventuels frais additionnels.',
+    phoneTitle: 'Téléphone / WhatsApp',
+    digitalTitle: 'Présence numérique',
+  },
+  form: {
+    fullName: 'Nom complet',
+    organization: 'Organisation / Marque',
+    phone: 'Téléphone / WhatsApp',
+    service: 'Prestation ou formule',
+    selectService: 'Choisir une prestation',
+    groupPillars: 'Pôles principaux',
+    groupRates: 'Formules tarifaires',
+    details: 'Description du projet (date, lieu, format)',
+    submit: 'Préparer la demande de devis',
+    errFullName: 'Veuillez indiquer votre nom complet.',
+    errPhone: 'Veuillez indiquer un numéro de téléphone ou WhatsApp valide.',
+    errService: 'Veuillez sélectionner une prestation ou un pôle.',
+    errDetails: 'Précisez brièvement votre besoin (date, lieu, format).',
+    successTitle: 'Demande préparée avec succès',
+    successBody:
+      'Merci {{name}}. Vous pouvez transmettre directement ce récapitulatif à notre équipe sur WhatsApp pour recevoir un devis détaillé.',
+    sendWhatsapp: 'Envoyer sur WhatsApp',
+    newRequest: 'Nouvelle demande',
+    waGreeting: 'Bonjour Atalaya Pictures,',
+    waName: 'Nom',
+    waOrg: 'Organisation',
+    waPhone: 'Téléphone',
+    waService: 'Prestation souhaitée',
+    waDetails: 'Détails du projet',
+  },
+  dialog: {
+    eyebrow: 'Atalaya Pictures',
+    title: 'Demander un devis',
+    closeAria: 'Fermer la fenêtre de devis',
+  },
+  footer: {
+    description:
+      'Production audiovisuelle, captation vidéo en direct, documentaires, films et communication visuelle.',
+    navTitle: 'Navigation',
+    contactsTitle: 'Contacts directs',
+    rights: '© {{year}} Atalaya Pictures. Tous droits réservés.',
+    note: 'Montants indicatifs en FCFA — Devis détaillé sur demande.',
+  },
+};

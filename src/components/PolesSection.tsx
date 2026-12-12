@@ -1,33 +1,49 @@
 import { ArrowUpRight } from 'lucide-react';
-import { POLES, BRAND } from '../data/atalayaData';
+import { useTranslation } from 'react-i18next';
+import { POLES } from '../data/atalayaData';
 
 interface PolesSectionProps {
   onOpenQuote: (presetFormula?: string) => void;
 }
 
+interface TranslatedPole {
+  id: string;
+  number: string;
+  title: string;
+  shortName: string;
+  subtitle: string;
+  services: string;
+  deliverables: string;
+  imageAlt: string;
+}
+
 export function PolesSection({ onOpenQuote }: PolesSectionProps) {
+  const { t } = useTranslation();
+  const translatedItems = t('poles.items', { returnObjects: true }) as TranslatedPole[];
+
   return (
     <section id="poles" className="py-24 lg:py-32 bg-white border-b border-[#E5E5EC]">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="reveal-on-scroll grid grid-cols-1 lg:grid-cols-12 gap-8 pb-16 border-b border-[#E5E5EC]">
           <div className="lg:col-span-5">
             <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#6427E8] mb-3">
-              Service Architecture
+              {t('poles.eyebrow')}
             </p>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.025em] text-[#17171A]">
-              Our Three Core Pillars
+              {t('poles.title')}
             </h2>
           </div>
           <div className="lg:col-span-7 flex items-end">
             <p className="text-base sm:text-lg leading-relaxed text-[#77777F]">
-              {BRAND.identitySummary}
+              {t('poles.identitySummary')}
             </p>
           </div>
         </div>
 
         <div className="divide-y divide-[#E5E5EC]">
-          {POLES.map((pole, index) => {
+          {translatedItems.map((pole, index) => {
             const isEven = index % 2 === 1;
+            const media = POLES[index];
             return (
               <article
                 key={pole.id}
@@ -36,7 +52,7 @@ export function PolesSection({ onOpenQuote }: PolesSectionProps) {
                 <div className={`lg:col-span-6 ${isEven ? 'lg:order-2' : ''}`}>
                   <div className="reveal-image-on-scroll overflow-hidden rounded-lg bg-[#F7F7FA] aspect-[16/10] border border-[#E5E5EC]">
                     <img
-                      src={pole.image}
+                      src={media?.image}
                       alt={pole.imageAlt}
                       loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
@@ -62,7 +78,7 @@ export function PolesSection({ onOpenQuote }: PolesSectionProps) {
                   <dl className="space-y-5 border-t border-[#E5E5EC] pt-6">
                     <div>
                       <dt className="text-xs font-semibold uppercase tracking-[0.15em] text-[#17171A] mb-1.5">
-                        Services Offered
+                        {t('poles.servicesLabel')}
                       </dt>
                       <dd className="text-base leading-relaxed text-[#77777F]">
                         {pole.services}
@@ -70,7 +86,7 @@ export function PolesSection({ onOpenQuote }: PolesSectionProps) {
                     </div>
                     <div>
                       <dt className="text-xs font-semibold uppercase tracking-[0.15em] text-[#17171A] mb-1.5">
-                        Possible Deliverables
+                        {t('poles.deliverablesLabel')}
                       </dt>
                       <dd className="text-base leading-relaxed text-[#77777F]">
                         {pole.deliverables}
@@ -84,7 +100,7 @@ export function PolesSection({ onOpenQuote }: PolesSectionProps) {
                       onClick={() => onOpenQuote(pole.title)}
                       className="inline-flex items-center gap-2 text-sm font-semibold text-[#6427E8] hover:text-[#321078] transition-colors cursor-pointer"
                     >
-                      Plan a {pole.id === 'live' ? 'LIVE' : pole.title} project
+                      {t('poles.planProject', { name: pole.shortName })}
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>

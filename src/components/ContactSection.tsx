@@ -1,27 +1,30 @@
 import { Phone, MessageCircle, ArrowUpRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { CONTACTS } from '../data/atalayaData';
 import { QuoteForm } from './QuoteForm';
 
 export function ContactSection() {
+  const { t } = useTranslation();
+
   return (
     <section id="contact" className="py-24 lg:py-32 bg-white">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="reveal-on-scroll grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           <div className="lg:col-span-5">
             <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#6427E8] mb-3">
-              Let’s talk about your project
+              {t('contact.eyebrow')}
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#17171A]">
-              Contact &amp; Quote Request
+              {t('contact.title')}
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[#77777F]">
-              Every project is confirmed with a detailed quote specifying scope, schedule, deliverables, and any additional expenses.
+              {t('contact.subtitle')}
             </p>
 
             <div className="mt-10 space-y-6 border-t border-[#E5E5EC] pt-8">
               <div>
                 <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#77777F] mb-3">
-                  Phone / WhatsApp
+                  {t('contact.phoneTitle')}
                 </h3>
                 <ul className="space-y-3">
                   {CONTACTS.phones.map((phone) => (
@@ -49,7 +52,7 @@ export function ContactSection() {
 
               <div>
                 <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#77777F] mb-2">
-                  Digital Presence
+                  {t('contact.digitalTitle')}
                 </h3>
                 <a
                   href={CONTACTS.facebook.url}

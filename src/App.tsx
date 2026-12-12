@@ -9,13 +9,13 @@ import { StudioGallerySection } from './components/StudioGallerySection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { QuoteDialog } from './components/QuoteDialog';
-import { useScrollRevealFallback } from './hooks/useScrollRevealFallback';
+import { useScrollReveal } from './hooks/useScrollReveal';
 
 export default function App() {
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [presetFormula, setPresetFormula] = useState('');
 
-  useScrollRevealFallback();
+  useScrollReveal();
 
   const handleOpenQuote = useCallback((formula?: string) => {
     setPresetFormula(formula ?? '');

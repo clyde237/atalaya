@@ -35,7 +35,7 @@ export interface PricingTier {
   category: 'live' | 'films' | 'services';
   name: string;
   price: string;
-  content: string;
+  features: string[];
   featured?: boolean;
 }
 
@@ -164,212 +164,16 @@ export const VALUES: ValueItem[] = [
   },
 ];
 
-export const PRICING_TIERS: PricingTier[] = [
-  // A. Live Capture & Broadcasting
-  {
-    id: 'live-essentiel',
-    category: 'live',
-    name: 'LIVE Essential',
-    price: 'From 150,000 FCFA',
-    content:
-      '1 to 2 cameras, streamlined directing, audio/video capture, single-platform streaming, compact crew.',
-  },
-  {
-    id: 'live-standard',
-    category: 'live',
-    name: 'LIVE Standard',
-    price: 'From 300,000 FCFA',
-    content:
-      '2 to 3 cameras, multi-camera directing, Facebook or YouTube streaming, basic graphics, full program recording.',
-    featured: true,
-  },
-  {
-    id: 'live-premium',
-    category: 'live',
-    name: 'LIVE Premium',
-    price: 'From 500,000 FCFA',
-    content:
-      '4 or more cameras as needed, enhanced directing, custom graphics package, dual-platform streaming, dedicated technical coordination.',
-  },
-
-  // B. Documentaries & Films
-  {
-    id: 'doc-court',
-    category: 'films',
-    name: 'Short Documentary',
-    price: 'From 150,000 FCFA',
-    content:
-      'Preparation, interviews, lightweight filming, and editing for an approximately 3 to 8 minute format.',
-  },
-  {
-    id: 'doc-standard',
-    category: 'films',
-    name: 'Standard Documentary',
-    price: 'From 300,000 FCFA',
-    content:
-      'Pre-production, multiple shooting sequences, interviews, editing, and graphics, approximately 8 to 20 minutes.',
-    featured: true,
-  },
-  {
-    id: 'film-institutionnel',
-    category: 'films',
-    name: 'Corporate / Presentation Film',
-    price: 'From 150,000 FCFA',
-    content:
-      'Concept, filming, and editing of a presentation film lasting approximately 2 to 5 minutes.',
-  },
-  {
-    id: 'film-evenementiel',
-    category: 'films',
-    name: 'Event Film',
-    price: 'From 80,000 FCFA',
-    content:
-      'Highlight capture and editing of a recap film lasting approximately 2 to 5 minutes.',
-  },
-  {
-    id: 'film-promotionnel',
-    category: 'films',
-    name: 'Promotional Film',
-    price: 'From 300,000 FCFA',
-    content:
-      'Concept, filming, editing, and short social variations based on the script.',
-  },
-
-  // C. Associated Services
-  {
-    id: 'photo-event',
-    category: 'services',
-    name: 'Event Photography',
-    price: 'From 50,000 FCFA',
-    content: 'Standard event coverage with delivery of a curated, retouched selection.',
-  },
-  {
-    id: 'conception-graphique',
-    category: 'services',
-    name: 'Graphic Design',
-    price: 'From 20,000 FCFA',
-    content: 'Single poster or flyer, one format, and two rounds of revisions.',
-  },
-  {
-    id: 'pack-com-visuelle',
-    category: 'services',
-    name: 'Visual Communication Pack',
-    price: 'From 50,000 FCFA',
-    content: 'Main poster design and agreed digital adaptations.',
-  },
-  {
-    id: 'creation-contenu',
-    category: 'services',
-    name: 'Video Content Creation',
-    price: 'From 40,000 FCFA',
-    content: 'One edited short-form video capsule tailored for social media.',
-  },
-  {
-    id: 'reportage-journalisme',
-    category: 'services',
-    name: 'Journalistic Report / Interview',
-    price: 'From 75,000 FCFA',
-    content: 'Preparation, interview, and short edit tailored to your needs.',
-  },
-  {
-    id: 'projection',
-    category: 'services',
-    name: 'Projection',
-    price: 'Custom quote',
-    content: 'Projection control; equipment and transport specified per event.',
-  },
-  {
-    id: 'dev-web',
-    category: 'services',
-    name: 'Web Development',
-    price: 'From 250,000 FCFA',
-    content: 'Showcase site, web page, or application based on project specifications.',
-  },
-];
-
-export const PRICING_OPTIONS = [
-  'Additional camera or equipment: priced according to the gear mobilized.',
-  'Travel outside our standard area, accommodation, and meals: billed at approved actual cost.',
-  'Dedicated internet connection or backup link for live streaming: billed extra based on venue and required bandwidth.',
-  'Express editing, rush delivery, subtitling, translation, voice-over, and extra versions: available on quote.',
-  'Requests beyond the scope defined in the initial quote will be covered by an addendum.',
-];
-
-export const COMMERCIAL_TERMS = [
-  '50% deposit upon order confirmation; remaining balance according to the schedule specified in the quote.',
-  'The client provides logos, copy, platform access, permits, and required assets on time.',
-  'Included revision rounds and delivery timelines are specified in every quote.',
-  'Source files, raw footage (rushes), and project files are not included by default and can be added as an option.',
-  'Usage and broadcasting rights are defined in writing for each project.',
-];
-
-export const PRICING_DISCLAIMER =
-  'Listed figures are introductory launch rates in FCFA, subject to adjustment after confirming technical requirements, duration, location, crew size, and finishing level. They serve as a discussion baseline and do not constitute a binding quote.';
-
-export const STUDIO_PHOTOS: StudioPhoto[] = [
-  {
-    id: 'regie',
-    title: 'Multi-Camera Live Control Room',
-    caption: 'LIVE Pillar — Real-time directing & broadcasting',
-    image: imgRegie,
-    alt: 'Atalaya Pictures live control room with monitoring screens and directing console',
-  },
-  {
-    id: 'studio-photo',
-    title: 'Set & Photo Studio',
-    caption: 'Filming, portraits, and controlled lighting shoots',
-    image: imgStudioPhoto,
-    alt: 'Photo studio set and professional lighting equipment at Atalaya Pictures',
-  },
-  {
-    id: 'montage',
-    title: 'Post-Production & Editing',
-    caption: 'Documentaries, films, and motion graphics',
-    image: imgMontage,
-    alt: 'Video editing and audio mixing workstation at Atalaya Pictures',
-  },
-  {
-    id: 'exterieur',
-    title: 'Atalaya Pictures Exterior',
-    caption: 'Headquarters & production studio',
-    image: imgExterieur,
-    alt: 'Exterior view of Atalaya Pictures studio building',
-  },
-  {
-    id: 'hall',
-    title: 'Reception Hall',
-    caption: 'Welcoming clients and production partners',
-    image: imgHall,
-    alt: 'Minimalist reception hall at Atalaya Pictures studio',
-  },
-  {
-    id: 'showroom',
-    title: 'Showroom & Productions',
-    caption: 'Showcasing works and technical setups',
-    image: imgShowroom,
-    alt: 'Showroom and presentation space at Atalaya Pictures',
-  },
-  {
-    id: 'galerie',
-    title: 'Visual Gallery',
-    caption: 'Photography & brand identity showcase',
-    image: imgGalerie,
-    alt: 'Gallery displaying photography and visual identity works at Atalaya Pictures',
-  },
-  {
-    id: 'projets',
-    title: 'Project Room',
-    caption: 'Pre-production and editorial planning',
-    image: imgProjets,
-    alt: 'Room dedicated to editorial preparation and audiovisual project planning',
-  },
-  {
-    id: 'bureau',
-    title: 'Management & Coordination',
-    caption: 'Production oversight and client support',
-    image: imgBureau,
-    alt: 'Production management and coordination office at Atalaya Pictures',
-  },
+export const STUDIO_PHOTOS = [
+  { id: 'regie', image: imgRegie },
+  { id: 'studio-photo', image: imgStudioPhoto },
+  { id: 'montage', image: imgMontage },
+  { id: 'exterieur', image: imgExterieur },
+  { id: 'hall', image: imgHall },
+  { id: 'showroom', image: imgShowroom },
+  { id: 'galerie', image: imgGalerie },
+  { id: 'projets', image: imgProjets },
+  { id: 'bureau', image: imgBureau },
 ];
 
 export const CONTACTS = {

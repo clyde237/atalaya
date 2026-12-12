@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { QuoteForm } from './QuoteForm';
 
 interface QuoteDialogProps {
@@ -9,6 +10,7 @@ interface QuoteDialogProps {
 }
 
 export function QuoteDialog({ open, presetFormula, onClose }: QuoteDialogProps) {
+  const { t } = useTranslation();
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -72,16 +74,16 @@ export function QuoteDialog({ open, presetFormula, onClose }: QuoteDialogProps) 
       <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#E5E5EC]">
         <div>
           <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#6427E8]">
-            Atalaya Pictures
+            {t('dialog.eyebrow')}
           </p>
           <h1 id="quote-dialog-title" className="mt-1 font-display text-2xl font-bold text-[#17171A]">
-            Request a quote
+            {t('dialog.title')}
           </h1>
         </div>
         <button
           type="button"
           onClick={() => dialogRef.current?.close()}
-          aria-label="Close quote modal"
+          aria-label={t('dialog.closeAria')}
           className="rounded-full p-2 text-[#77777F] hover:bg-[#F7F7FA] hover:text-[#17171A] cursor-pointer min-h-11 min-w-11 inline-flex items-center justify-center"
         >
           <X className="h-5 w-5" aria-hidden="true" />

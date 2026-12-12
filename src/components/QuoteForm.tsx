@@ -1,6 +1,7 @@
 import { useId, useRef, useState, type FormEvent } from 'react';
 import { CheckCircle2, MessageCircle } from 'lucide-react';
-import { CONTACTS, PRICING_TIERS } from '../data/atalayaData';
+import { useTranslation } from 'react-i18next';
+import { CONTACTS, type PricingTier } from '../data/atalayaData';
 
 interface QuoteFormProps {
   initialFormula?: string;
@@ -23,8 +24,12 @@ interface FormErrors {
 }
 
 export function QuoteForm({ initialFormula = '', onSubmitted }: QuoteFormProps) {
+  const { t } = useTranslation();
   const uid = useId();
   const formRef = useRef<HTMLFormElement>(null);
+
+  const pricingTiers = t('pricing.tiers', { returnObjects: true }) as PricingTier[];
+  const poles = t('poles.items', { returnObjects: true }) as { id: string; title: string }[];
 
   const [values, setValues] = useState<FormValues>({
     fullName: '',
@@ -44,16 +49,16 @@ export function QuoteForm({ initialFormula = '', onSubmitted }: QuoteFormProps) 
   const validateField = (name: keyof FormErrors, val: string): string | undefined => {
     const trimmed = val.trim();
     if (name === 'fullName' && trimmed.length < 2) {
-      return 'Please enter your full name.';
+      return t('form.errFullName');
     }
     if (name === 'phone' && trimmed.length < 6) {
-      return 'Please enter a valid phone or WhatsApp number.';
+      return t('form.errPhone');
     }
     if (name === 'service' && !trimmed) {
-      return 'Please select a service or package.';
+      return t('form.errService');
     }
     if (name === 'details' && trimmed.length < 10) {
-      return 'Please briefly describe your project (date, location, format).';
+      return t('form.errDetails');
     }
     return undefined;
   };
@@ -103,12 +108,12 @@ export function QuoteForm({ initialFormula = '', onSubmitted }: QuoteFormProps) 
 
   const buildWhatsappUrl = () => {
     const text = [
-      `Hello Atalaya Pictures,`,
-      `Name: ${values.fullName}`,
-      values.organization ? `Organization: ${values.organization}` : '',
-      `Phone: ${values.phone}`,
-      `Requested service: ${values.service}`,
-      `Project details: ${values.details}`,
+      t('form.waGreeting'),
+      `${t('form.waName')}: ${values.fullName}`,
+      values.organization ? `${t('form.waOrg')}: ${values.organization}` : '',
+      `${t('form.waPhone')}: ${values.phone}`,
+      `${t('form.waService')}: ${values.service}`,
+      `${t('form.waDetails')}: ${values.details}`,
     ]
       .filter(Boolean)
       .join('\n');
@@ -126,10 +131,10 @@ export function QuoteForm({ initialFormula = '', onSubmitted }: QuoteFormProps) 
           <CheckCircle2 className="h-6 w-6 text-[#6427E8] shrink-0 mt-0.5" aria-hidden="true" />
           <div>
             <h3 className="font-display text-lg font-bold">
-              Quote request ready
+              {t('form.successTitle')}
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-[#77777F]">
-              Thank you, {values.fullName}. You can send this summary directly to our team on WhatsApp to receive a detailed quote.
+              {t('form.successBody', { name: values.fullName })}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a
@@ -139,7 +144,7 @@ export function QuoteForm({ initialFormula = '', onSubmitted }: QuoteFormProps) 
                 className="inline-flex items-center gap-2 rounded-full bg-[#6427E8] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#321078]"
               >
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                Send via WhatsApp
+                {t('form.sendWhatsapp')}
               </a>
               <button
                 type="button"
@@ -151,7 +156,7 @@ export function QuoteForm({ initialFormula = '', onSubmitted }: QuoteFormProps) 
                 }}
                 className="rounded-full border border-[#E5E5EC] bg-white px-5 py-3 text-sm font-semibold text-[#17171A] hover:border-[#17171A] cursor-pointer"
               >
-                New request
+                {t('form.newRequest')}
               </button>
             </div>
           </div>
@@ -165,7 +170,7 @@ export function QuoteForm({ initialFormula = '', onSubmitted }: QuoteFormProps) 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div className="flex flex-col gap-1.5">
           <label htmlFor={`${uid}-fullName`} className="text-sm font-medium text-[#17171A]">
-            Full name <span aria-hidden="true" className="text-[#6427E8]">*</span>
+            {t('form.fullName')} <span aria-hidden="true" className="text-[#6427E8]">*</span>
           </label>
           <input
             id={`${uid}-fullName`}
@@ -189,7 +194,7 @@ export function QuoteForm({ initialFormula = '', onSubmitted }: QuoteFormProps) 
 
         <div className="flex flex-col gap-1.5">
           <label htmlFor={`${uid}-organization`} className="text-sm font-medium text-[#17171A]">
-            Organization / Brand
+            {t('form.organization')}
           </label>
           <input
             id={`${uid}-organization`}
@@ -206,7 +211,7 @@ export function QuoteForm({ initialFormula = '', onSubmitted }: QuoteFormProps) 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         <div className="flex flex-col gap-1.5">
           <label htmlFor={`${uid}-phone`} className="text-sm font-medium text-[#17171A]">
-            Phone / WhatsApp <span aria-hidden="true" className="text-[#6427E8]">*</span>
+            {t('form.phone')} <span aria-hidden="true" className="text-[#6427E8]">*</span>
           </label>
           <input
             id={`${uid}-phone`}
@@ -231,7 +236,7 @@ export function QuoteForm({ initialFormula = '', onSubmitted }: QuoteFormProps) 
 
         <div className="flex flex-col gap-1.5">
           <label htmlFor={`${uid}-service`} className="text-sm font-medium text-[#17171A]">
-            Service or package <span aria-hidden="true" className="text-[#6427E8]">*</span>
+            {t('form.service')} <span aria-hidden="true" className="text-[#6427E8]">*</span>
           </label>
           <select
             id={`${uid}-service`}
@@ -244,16 +249,18 @@ export function QuoteForm({ initialFormula = '', onSubmitted }: QuoteFormProps) 
             aria-describedby={errors.service ? `${uid}-service-err` : undefined}
             className="min-h-12 rounded-lg border border-[#E5E5EC] bg-white px-4 py-3 text-base text-[#17171A] transition-colors focus:border-[#6427E8]"
           >
-            <option value="">Select a service</option>
-            <optgroup label="Core Pillars">
-              <option value="LIVE — Capture & Live Broadcasting">LIVE — Capture &amp; Live Broadcasting</option>
-              <option value="Documentaries">Documentaries</option>
-              <option value="Films">Films</option>
+            <option value="">{t('form.selectService')}</option>
+            <optgroup label={t('form.groupPillars')}>
+              {poles.map((p) => (
+                <option key={p.id} value={p.title}>
+                  {p.title}
+                </option>
+              ))}
             </optgroup>
-            <optgroup label="Rate Card Packages">
-              {PRICING_TIERS.map((t) => (
-                <option key={t.id} value={`${t.name} (${t.price})`}>
-                  {t.name} — {t.price}
+            <optgroup label={t('form.groupRates')}>
+              {pricingTiers.map((tier) => (
+                <option key={tier.id} value={`${tier.name} (${tier.price})`}>
+                  {tier.name} — {tier.price}
                 </option>
               ))}
             </optgroup>
@@ -268,7 +275,7 @@ export function QuoteForm({ initialFormula = '', onSubmitted }: QuoteFormProps) 
 
       <div className="flex flex-col gap-1.5">
         <label htmlFor={`${uid}-details`} className="text-sm font-medium text-[#17171A]">
-          Project description (date, venue, format) <span aria-hidden="true" className="text-[#6427E8]">*</span>
+          {t('form.details')} <span aria-hidden="true" className="text-[#6427E8]">*</span>
         </label>
         <textarea
           id={`${uid}-details`}
@@ -293,7 +300,7 @@ export function QuoteForm({ initialFormula = '', onSubmitted }: QuoteFormProps) 
         type="submit"
         className="w-full sm:w-auto rounded-full bg-[#6427E8] px-8 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#321078] cursor-pointer"
       >
-        Prepare quote request
+        {t('form.submit')}
       </button>
     </form>
   );

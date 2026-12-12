@@ -1,12 +1,23 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { STUDIO_PHOTOS } from '../data/atalayaData';
 
+interface TranslatedPhoto {
+  id: string;
+  title: string;
+  caption: string;
+  alt: string;
+}
+
 export function StudioGallerySection() {
+  const { t } = useTranslation();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
 
-  const selectedPhoto = STUDIO_PHOTOS[selectedIndex];
+  const translatedPhotos = t('studio.photos', { returnObjects: true }) as TranslatedPhoto[];
+  const selectedPhoto = translatedPhotos[selectedIndex] ?? translatedPhotos[0];
+  const selectedMedia = STUDIO_PHOTOS[selectedIndex] ?? STUDIO_PHOTOS[0];
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -66,28 +77,31 @@ export function StudioGallerySection() {
         <div className="reveal-on-scroll flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
           <div>
             <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-[#6427E8] mb-3">
-              Production Environment
+              {t('studio.eyebrow')}
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.025em] text-[#17171A]">
-              Inside the Studio
+              {t('studio.title')}
             </h2>
           </div>
           <p className="text-sm sm:text-base text-[#77777F] max-w-md">
-            Spaces purpose-built for live broadcasting, studio photography, and post-production.
+            {t('studio.subtitle')}
           </p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {STUDIO_PHOTOS.map((photo, index) => (
-            <figure key={photo.id} className="reveal-on-scroll group">
+          {translatedPhotos.map((photo, index) => (
+            <figure
+              key={photo.id}
+              className={`reveal-on-scroll reveal-delay-${(index % 3) + 1} group`}
+            >
               <button
                 type="button"
                 onClick={() => openLightbox(index)}
-                aria-label={`Enlarge: ${photo.title}`}
+                aria-label={t('studio.enlargeAria', { title: photo.title })}
                 className="w-full overflow-hidden rounded-lg border border-[#E5E5EC] bg-white aspect-[4/3] block cursor-pointer text-left"
               >
                 <img
-                  src={photo.image}
+                  src={STUDIO_PHOTOS[index]?.image}
                   alt={photo.alt}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
@@ -122,7 +136,7 @@ export function StudioGallerySection() {
           <button
             type="button"
             onClick={() => dialogRef.current?.close()}
-            aria-label="Close gallery"
+            aria-label={t('studio.closeAria')}
             className="rounded-full p-2 text-white/80 hover:bg-white/10 hover:text-white cursor-pointer min-h-11 min-w-11 inline-flex items-center justify-center"
           >
             <X className="h-5 w-5" aria-hidden="true" />
@@ -131,7 +145,7 @@ export function StudioGallerySection() {
 
         <div className="mt-4 overflow-hidden rounded-lg bg-black aspect-[16/10]">
           <img
-            src={selectedPhoto.image}
+            src={selectedMedia.image}
             alt={selectedPhoto.alt}
             className="h-full w-full object-contain"
           />
@@ -145,19 +159,19 @@ export function StudioGallerySection() {
             <button
               type="button"
               onClick={showPrevious}
-              aria-label="Previous image"
+              aria-label={t('studio.prevAria')}
               className="inline-flex items-center gap-1 rounded-full border border-white/20 px-4 py-2 text-xs font-medium text-white hover:bg-white/10 cursor-pointer min-h-10"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-              Previous
+              {t('studio.prev')}
             </button>
             <button
               type="button"
               onClick={showNext}
-              aria-label="Next image"
+              aria-label={t('studio.nextAria')}
               className="inline-flex items-center gap-1 rounded-full border border-white/20 px-4 py-2 text-xs font-medium text-white hover:bg-white/10 cursor-pointer min-h-10"
             >
-              Next
+              {t('studio.next')}
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
